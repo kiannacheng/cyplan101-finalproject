@@ -2,273 +2,1059 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SB 79 | Transit-Oriented Development</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Future TOD | San Francisco & Santa Clara Counties</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f7f6f0;
-            color: #192f3a;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 22px 7%;
-            background: #fffefa;
-        }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f7f6f2;
+      color: #292f2d;
+      line-height: 1.7;
+    }
 
-        header h3 {
-            letter-spacing: 2px;
-            font-size: 14px;
-        }
+    :root {
+      --green: #355b50;
+      --dark-green: #243e36;
+      --light-green: #e7eee9;
+      --cream: #f7f6f2;
+      --orange: #c47b50;
+      --gray: #6b716e;
+      --border: #deded7;
+    }
 
-        nav a {
-            margin-left: 25px;
-            text-decoration: none;
-            color: #192f3a;
-            font-size: 13px;
-        }
+    a {
+      color: inherit;
+    }
 
-        .hero {
-            background: #192f3a;
-            color: white;
-            padding: 110px 10%;
-        }
+    /* NAVIGATION */
 
-        .hero p {
-            color: #a8cbc0;
-            letter-spacing: 2px;
-            font-size: 12px;
-        }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 246, 242, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
 
-        .hero h1 {
-            font-size: clamp(42px, 6vw, 70px);
-            max-width: 850px;
-            line-height: 1.1;
-        }
+    .nav-title {
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: var(--dark-green);
+    }
 
-        .hero h1 span {
-            color: #a8cbc0;
-        }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
 
-        .hero .description {
-            color: #d4dfdc;
-            max-width: 650px;
-            font-size: 17px;
-            line-height: 1.7;
-        }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 13px;
+      color: var(--gray);
+    }
 
-        section {
-            padding: 80px 10%;
-        }
+    .nav-links a:hover {
+      color: var(--green);
+    }
 
-        .section-label {
-            color: #237b73;
-            font-size: 12px;
-            letter-spacing: 2px;
-        }
+    /* GENERAL LAYOUT */
 
-        h2 {
-            font-size: 36px;
-            line-height: 1.2;
-        }
+    .container {
+      width: 86%;
+      max-width: 1120px;
+      margin: auto;
+    }
 
-        .content {
-            max-width: 850px;
-            line-height: 1.8;
-            color: #53666b;
-        }
+    section {
+      padding: 75px 0;
+      scroll-margin-top: 65px;
+    }
 
-        .counties {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 25px;
-            margin-top: 35px;
-        }
+    .section-label {
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
 
-        .county-card {
-            background: white;
-            padding: 30px;
-            border: 1px solid #dce2dc;
-        }
+    h2 {
+      font-size: 32px;
+      line-height: 1.25;
+      color: var(--dark-green);
+      margin-bottom: 20px;
+    }
 
-        .county-card h3 {
-            color: #237b73;
-        }
+    h3 {
+      font-size: 19px;
+      color: var(--dark-green);
+      margin-bottom: 10px;
+    }
 
-        footer {
-            background: #192f3a;
-            color: white;
-            padding: 35px 10%;
-            font-size: 13px;
-        }
+    p {
+      margin-bottom: 15px;
+      color: #505854;
+    }
 
-        @media (max-width: 650px) {
-            header {
-                flex-direction: column;
-                gap: 15px;
-            }
+    /* HERO */
 
-            nav a {
-                margin: 0 7px;
-            }
+    .hero {
+      background: var(--dark-green);
+      color: white;
+      padding: 105px 7% 100px;
+    }
 
-            .counties {
-                grid-template-columns: 1fr;
-            }
+    .hero-content {
+      max-width: 900px;
+      margin: auto;
+    }
 
-            section {
-                padding: 55px 7%;
-            }
-        }
-    </style>
+    .hero-label {
+      color: #c7d8cd;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 65px);
+      line-height: 1.12;
+      max-width: 850px;
+      margin-bottom: 25px;
+      font-weight: 600;
+    }
+
+    .hero p {
+      color: #e0e8e2;
+      font-size: 17px;
+      max-width: 700px;
+      margin-bottom: 30px;
+    }
+
+    .hero-button {
+      display: inline-block;
+      background: #e7eee9;
+      color: var(--dark-green);
+      padding: 12px 22px;
+      text-decoration: none;
+      border-radius: 3px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    /* INTRODUCTION */
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 55px;
+      align-items: start;
+    }
+
+    .question-card {
+      background: var(--light-green);
+      padding: 30px;
+      border-left: 4px solid var(--green);
+    }
+
+    .question-card h3 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+
+    .question-card p {
+      font-size: 20px;
+      line-height: 1.5;
+      color: var(--dark-green);
+      margin: 0;
+      font-weight: 600;
+    }
+
+    /* STUDY AREAS */
+
+    .study-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-top: 30px;
+    }
+
+    .study-card {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 28px;
+      border-radius: 5px;
+    }
+
+    .study-card .county {
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    /* DATA CARDS */
+
+    .data-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .data-card {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 22px;
+      border-radius: 5px;
+    }
+
+    .data-card h3 {
+      font-size: 16px;
+    }
+
+    .data-card p {
+      font-size: 14px;
+      margin-bottom: 0;
+    }
+
+    /* METHODS */
+
+    .method-list {
+      margin-top: 30px;
+      border-top: 1px solid var(--border);
+    }
+
+    .method-item {
+      display: grid;
+      grid-template-columns: 65px 1fr;
+      gap: 20px;
+      padding: 25px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .method-number {
+      color: var(--orange);
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .method-item h3 {
+      margin-bottom: 7px;
+    }
+
+    .method-item p {
+      margin-bottom: 0;
+    }
+
+    /* FINDINGS */
+
+    .findings {
+      background: var(--light-green);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin: 30px 0;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 25px;
+      border-radius: 5px;
+    }
+
+    .stat-number {
+      font-size: 34px;
+      color: var(--green);
+      font-weight: bold;
+      margin: 8px 0;
+    }
+
+    .stat-description {
+      font-size: 13px;
+      color: var(--gray);
+    }
+
+    .note {
+      font-size: 13px;
+      color: var(--gray);
+      font-style: italic;
+    }
+
+    /* MAPS AND CHARTS */
+
+    .visualization {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 22px;
+      margin: 25px 0;
+    }
+
+    .visualization iframe {
+      width: 100%;
+      height: 560px;
+      border: none;
+      display: block;
+      background: #f0f0ec;
+    }
+
+    .chart-frame {
+      height: 460px !important;
+    }
+
+    .visualization-caption {
+      font-size: 13px;
+      color: var(--gray);
+      margin-top: 12px;
+      margin-bottom: 0;
+    }
+
+    /* RECOMMENDATIONS */
+
+    .recommendation-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    .recommendation-card {
+      padding: 25px;
+      background: white;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--green);
+      border-radius: 4px;
+    }
+
+    .recommendation-card:nth-child(2) {
+      border-top-color: #6488a0;
+    }
+
+    .recommendation-card:nth-child(3) {
+      border-top-color: var(--orange);
+    }
+
+    .recommendation-card p {
+      font-size: 14px;
+      margin-bottom: 0;
+    }
+
+    /* REPRODUCIBILITY */
+
+    .repro-box {
+      background: #edf0eb;
+      padding: 28px;
+      border-radius: 5px;
+      margin-top: 25px;
+    }
+
+    code {
+      background: #e2e5df;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-size: 13px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: var(--dark-green);
+      color: white;
+      padding: 35px 7%;
+      text-align: center;
+    }
+
+    footer p {
+      color: #d6dfd8;
+      font-size: 13px;
+      margin: 5px;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 800px) {
+      .intro-grid,
+      .study-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .data-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .recommendation-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 10px;
+      }
+
+      .nav-links a {
+        font-size: 11px;
+      }
+
+      .hero {
+        padding: 75px 7%;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .stats-grid,
+      .data-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h2 {
+        font-size: 27px;
+      }
+
+      .visualization iframe {
+        height: 420px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-    <header>
-        <h3>SB 79 & TRANSIT DEVELOPMENT</h3>
+  <!-- NAVIGATION -->
 
-        <nav>
-            <a href="#research">Research</a>
-            <a href="#counties">Study Areas</a>
-            <a href="#about">About</a>
-        </nav>
-    </header>
+  <nav>
+    <div class="nav-title">SB 79 & FUTURE TOD</div>
 
-    <div class="hero">
-        <p>CALIFORNIA SENATE BILL 79</p>
-
-        <h1>
-            How could SB 79 affect
-            <span>Bay Area development?</span>
-        </h1>
-
-        <div class="description">
-            A comparison of transit-oriented development in
-            San Francisco and Santa Clara Counties.
-        </div>
+    <div class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#data">Data & Methods</a>
+      <a href="#findings">Findings</a>
+      <a href="#recommendations">Recommendations</a>
+      <a href="#reproducibility">Reproducibility</a>
     </div>
+  </nav>
 
-    <section id="research">
-        <div class="section-label">01 / RESEARCH QUESTION</div>
 
-        <h2>Comparing urban and suburban development</h2>
+  <!-- HERO -->
 
-        <div class="content">
-            <p>
-                California's Senate Bill 79 (SB 79) went into
-                effect on July 1, 2026. The bill increases
-                housing development opportunities around
-                major transit stops by establishing new
-                statewide development standards.
-            </p>
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-label">
+        San Francisco County & Santa Clara County
+      </div>
 
-            <p>
-                Our project looks at how the policy could
-                affect San Francisco and Santa Clara Counties.
-                Although both counties are part of the Bay Area,
-                they differ in their existing housing patterns
-                and public transit infrastructure.
-            </p>
+      <h1>Where should future transit-oriented development be prioritized?</h1>
 
-            <p>
-                We compare Tier 1 and Tier 2 TOD zones using
-                housing capacity, transit route density,
-                transit access, and connectivity.
-            </p>
+      <p>
+        Examining housing capacity and transit networks to identify
+        potential locations for future development and transit investment.
+      </p>
 
-            <p>
-                <strong>
-                    Our research question is: How does the
-                    potential impact of SB 79 differ between
-                    San Francisco and Santa Clara Counties,
-                    and which areas offer greater opportunities
-                    for transit-oriented development?
-                </strong>
-            </p>
+      <a class="hero-button" href="#overview">Explore the research ↓</a>
+    </div>
+  </header>
+
+
+  <!-- OVERVIEW -->
+
+  <section id="overview">
+    <div class="container">
+
+      <div class="section-label">01 / The Problem</div>
+
+      <div class="intro-grid">
+        <div>
+          <h2>Housing growth and transit need to be planned together.</h2>
+
+          <p>
+            As housing demand grows across the Bay Area, deciding where
+            new development should take place is an important planning
+            challenge. Transit-oriented development (TOD) encourages
+            housing and other uses near public transportation, giving
+            residents better access to jobs, services, and other
+            destinations.
+          </p>
+
+          <p>
+            California's Senate Bill 79 (SB 79) aims to support this
+            approach by allowing greater housing development near
+            qualifying major transit stops. However, areas with access
+            to transit do not all have the same capacity to support
+            additional housing. Some have frequent service and strong
+            connections, while others have limited transit options.
+          </p>
+
+          <p>
+            We examine San Francisco and Santa Clara Counties to
+            understand how housing opportunities and transit conditions
+            vary across urban and suburban areas.
+          </p>
         </div>
-    </section>
 
-    <section id="counties">
-        <div class="section-label">02 / STUDY AREAS</div>
+        <div class="question-card">
+          <h3>Our research question</h3>
+          <p>
+            Where should future transit-oriented development be
+            prioritized in San Francisco and Santa Clara Counties?
+          </p>
+        </div>
+      </div>
 
-        <h2>San Francisco and Santa Clara Counties</h2>
+      <h2 style="margin-top: 65px;">Two counties, different transit networks.</h2>
 
-        <div class="content">
-            <p>
-                We chose these two counties to compare how
-                SB 79 may affect areas with different levels
-                of urban development and transit infrastructure.
-            </p>
+      <div class="study-grid">
+
+        <div class="study-card">
+          <div class="county">Study Area 01</div>
+          <h3>San Francisco County</h3>
+          <p>
+            San Francisco has a dense urban environment and an
+            established network of buses, light rail, and regional
+            transit. We examine where existing transit access and
+            housing capacity overlap.
+          </p>
         </div>
 
-        <div class="counties">
-            <div class="county-card">
-                <h3>San Francisco County</h3>
-                <p>
-                    San Francisco provides an example of a
-                    more urban environment with a relatively
-                    dense public transit network and a large
-                    number of planned housing sites.
-                </p>
-            </div>
-
-            <div class="county-card">
-                <h3>Santa Clara County</h3>
-                <p>
-                    Santa Clara County provides a suburban
-                    comparison, allowing us to examine how
-                    transit infrastructure and housing
-                    development differ outside a dense
-                    urban environment.
-                </p>
-            </div>
+        <div class="study-card">
+          <div class="county">Study Area 02</div>
+          <h3>Santa Clara County</h3>
+          <p>
+            Santa Clara County has a more spread-out development
+            pattern and a different mix of transit services. We examine
+            how its housing opportunities relate to route availability,
+            service quality, and connections between stops.
+          </p>
         </div>
-    </section>
 
-    <section id="about">
-        <div class="section-label">03 / ABOUT THE PROJECT</div>
+      </div>
+    </div>
+  </section>
 
-        <h2>Project Overview</h2>
 
-        <div class="content">
-            <p>
-                We use parcel data, planned housing data,
-                transit route data, and SB 79 TOD zone
-                boundaries to compare potential development
-                across the two counties.
-            </p>
+  <!-- DATA -->
 
-            <p>
-                Our analysis focuses on where housing capacity
-                could increase, how transit infrastructure
-                varies across TOD zones, and which areas may
-                be better suited for future development.
-            </p>
+  <section id="data" style="background: #eeeee8;">
+    <div class="container">
 
-            <p>
-                <strong>Research team:</strong>
-                Kianna Cheng, Claudia Escorcia,
-                Caleb Hui, and Joshua Sah.
-            </p>
+      <div class="section-label">02 / Data</div>
+      <h2>What information are we using?</h2>
+
+      <p>
+        We combine housing, parcel, transit, and geographic datasets
+        to evaluate where additional housing could be developed and
+        how well existing transit could support it.
+      </p>
+
+      <div class="data-grid">
+
+        <div class="data-card">
+          <h3>Parcel & Housing Data</h3>
+          <p>
+            Parcel boundaries and planned housing projects help us
+            identify properties with potential for future development.
+          </p>
         </div>
-    </section>
 
-    <footer>
-        SB 79: Analyzing Transit-Oriented Development
-        <br><br>
-        Research Project | 2026
-    </footer>
+        <div class="data-card">
+          <h3>SB 79 TOD Zones</h3>
+          <p>
+            Existing TOD zones provide a reference for comparing
+            current designations with other potential locations.
+          </p>
+        </div>
+
+        <div class="data-card">
+          <h3>Transit Routes</h3>
+          <p>
+            Public transit route data helps us measure the
+            concentration and distribution of transit services.
+          </p>
+        </div>
+
+        <div class="data-card">
+          <h3>Census Geography</h3>
+          <p>
+            Census block groups provide geographic units for
+            comparing transit access across the two counties.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Add dataset names, sources, and links here once finalized. -->
+
+    </div>
+  </section>
+
+
+  <!-- METHODS -->
+
+  <section id="methods">
+    <div class="container">
+
+      <div class="section-label">03 / Methods</div>
+      <h2>How we evaluate potential TOD locations</h2>
+
+      <p>
+        We use spatial analysis to connect housing opportunities
+        with existing transit conditions. Our workflow includes
+        preparing the datasets, measuring transit availability,
+        and comparing housing and transit patterns across both counties.
+      </p>
+
+      <div class="method-list">
+
+        <div class="method-item">
+          <div class="method-number">01</div>
+          <div>
+            <h3>Clean and match parcel data</h3>
+            <p>
+              We standardized parcel identification fields across
+              datasets, including APN, BLKLOT, and MAPBLKLOT, so
+              planned housing records could be matched with parcel
+              geometries. We then identified relevant residential
+              and mixed-use properties and prepared them for spatial
+              analysis.
+            </p>
+          </div>
+        </div>
+
+        <div class="method-item">
+          <div class="method-number">02</div>
+          <div>
+            <h3>Connect parcels to TOD zones</h3>
+            <p>
+              We created parcel centroids and used spatial joins
+              to identify which parcels intersect existing SB 79
+              TOD zones. This allowed us to compare housing
+              opportunities within designated zones and in
+              surrounding areas.
+            </p>
+          </div>
+        </div>
+
+        <div class="method-item">
+          <div class="method-number">03</div>
+          <div>
+            <h3>Measure transit route density</h3>
+            <p>
+              We filtered transit routes to those relevant to
+              San Francisco and Santa Clara Counties. We then
+              counted intersecting routes within census block
+              groups and TOD zones and divided these counts by
+              area in square miles to calculate route density.
+            </p>
+          </div>
+        </div>
+
+        <div class="method-item">
+          <div class="method-number">04</div>
+          <div>
+            <h3>Evaluate transit service and connectivity</h3>
+            <p>
+              We examine route density alongside transit speed,
+              service frequency, and connectivity between stops.
+              These additional measures help us understand whether
+              a high concentration of routes also provides useful
+              and accessible transit service.
+            </p>
+          </div>
+        </div>
+
+        <div class="method-item">
+          <div class="method-number">05</div>
+          <div>
+            <h3>Compare housing and transit conditions</h3>
+            <p>
+              We bring the housing and transit measurements
+              together to identify locations where housing
+              capacity overlaps with strong transit service.
+              We also examine areas with housing potential
+              but weaker transit access to identify possible
+              needs for future transit investment.
+            </p>
+          </div>
+        </div>
+
+        <div class="method-item">
+          <div class="method-number">06</div>
+          <div>
+            <h3>Evaluate potential TOD classifications</h3>
+            <p>
+              We compare potential locations with existing
+              SB 79 Tier 1 and Tier 2 designations. Our
+              recommendations consider the type and quality
+              of transit service available, along with housing
+              potential. Official SB 79 eligibility depends
+              on the law's specific transit requirements.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="note">
+        Add your specific function names, speed and frequency
+        calculations, connectivity methods, coordinate reference
+        system, assumptions, and validation steps to this section
+        as your analysis is finalized.
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- FINDINGS -->
+
+  <section id="findings" class="findings">
+    <div class="container">
+
+      <div class="section-label">04 / Results</div>
+      <h2>What are we finding?</h2>
+
+      <p>
+        Our preliminary analysis shows differences in housing
+        capacity and transit route density between the two
+        counties. These results provide an initial picture
+        of how housing opportunities and transit infrastructure
+        overlap.
+      </p>
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <div class="stat-description">
+            Preliminary planned housing sites — San Francisco
+          </div>
+          <div class="stat-number">85,711</div>
+          <div class="stat-description">
+            Initial count from the current housing dataset.
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-description">
+            Preliminary planned housing sites — Santa Clara
+          </div>
+          <div class="stat-number">555</div>
+          <div class="stat-description">
+            Initial count from the current housing dataset.
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-description">
+            Median route density — San Francisco
+          </div>
+          <div class="stat-number">123.3</div>
+          <div class="stat-description">
+            Routes per square mile.
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-description">
+            Median route density — Santa Clara
+          </div>
+          <div class="stat-number">18.9</div>
+          <div class="stat-description">
+            Routes per square mile.
+          </div>
+        </div>
+
+      </div>
+
+      <p class="note">
+        These are preliminary figures, not final conclusions.
+        Housing counts may be affected by differences in data
+        availability and completeness between counties.
+      </p>
+
+      <h2 style="margin-top: 65px;">Explore the results</h2>
+
+      <p>
+        The interactive maps and charts below show how housing
+        capacity and transit conditions vary across the study
+        areas. Use them to explore patterns that may not be
+        visible from county-level comparisons alone.
+      </p>
+
+
+      <!-- MAP 1 -->
+
+      <div class="visualization">
+        <h3>Map 1. San Francisco County</h3>
+        <p>
+          Explore housing opportunities, existing TOD zones,
+          and transit conditions across San Francisco.
+        </p>
+
+        <iframe src="maps/sf_tod_map.html"
+          title="San Francisco interactive TOD map">
+        </iframe>
+
+        <p class="visualization-caption">
+          Replace this caption with a description of the map's
+          layers, legend, and main takeaway.
+        </p>
+      </div>
+
+
+      <!-- MAP 2 -->
+
+      <div class="visualization">
+        <h3>Map 2. Santa Clara County</h3>
+        <p>
+          Explore housing opportunities, existing TOD zones,
+          and transit conditions across Santa Clara.
+        </p>
+
+        <iframe src="maps/santa_clara_tod_map.html"
+          title="Santa Clara interactive TOD map">
+        </iframe>
+
+        <p class="visualization-caption">
+          Replace this caption with a description of the map's
+          layers, legend, and main takeaway.
+        </p>
+      </div>
+
+
+      <!-- CHART 1 -->
+
+      <div class="visualization">
+        <h3>Chart 1. Housing Capacity Comparison</h3>
+        <p>
+          Compare planned housing and development potential
+          across the two counties.
+        </p>
+
+        <iframe class="chart-frame"
+          src="charts/housing_comparison.html"
+          title="Housing capacity comparison chart">
+        </iframe>
+
+        <p class="visualization-caption">
+          Add the main takeaway from this chart here.
+        </p>
+      </div>
+
+
+      <!-- CHART 2 -->
+
+      <div class="visualization">
+        <h3>Chart 2. Transit Route Density Comparison</h3>
+        <p>
+          Compare transit route density across the two counties
+          and between existing TOD and non-TOD areas.
+        </p>
+
+        <iframe class="chart-frame"
+          src="charts/transit_density.html"
+          title="Transit route density chart">
+        </iframe>
+
+        <p class="visualization-caption">
+          Add the main takeaway from this chart here.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- RECOMMENDATIONS -->
+
+  <section id="recommendations">
+    <div class="container">
+
+      <div class="section-label">05 / Recommendations</div>
+      <h2>Where should future TOD be prioritized?</h2>
+
+      <p>
+        We use housing potential and transit conditions to
+        evaluate what types of development and transit
+        investment may be appropriate in different areas.
+        Our recommendations distinguish between locations
+        that already have qualifying transit service and
+        locations that may need improvements.
+      </p>
+
+      <div class="recommendation-grid">
+
+        <div class="recommendation-card">
+          <h3>Tier 1 Candidates</h3>
+          <p>
+            Areas with strong housing potential and qualifying
+            Tier 1 transit service, such as qualifying heavy
+            rail or other services defined under SB 79.
+          </p>
+        </div>
+
+        <div class="recommendation-card">
+          <h3>Tier 2 Candidates</h3>
+          <p>
+            Areas with strong housing potential and qualifying
+            Tier 2 transit service, including qualifying light
+            rail, bus rapid transit, or other eligible services.
+          </p>
+        </div>
+
+        <div class="recommendation-card">
+          <h3>Transit Investment Opportunities</h3>
+          <p>
+            Areas with housing potential and high bus route
+            density but limited qualifying transit service.
+            These locations may warrant further study of
+            improved frequency, bus rapid transit, or rail
+            expansion.
+          </p>
+        </div>
+
+      </div>
+
+      <p style="margin-top: 25px;">
+        The final recommendations will identify specific
+        locations in each county and explain how their
+        housing and transit characteristics support the
+        proposed development or investment.
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- LIMITATIONS -->
+
+  <section style="background: #eeeee8;">
+    <div class="container">
+
+      <div class="section-label">06 / Limitations</div>
+      <h2>What should be considered?</h2>
+
+      <p>
+        Our analysis depends on the availability and accuracy
+        of the housing and transit datasets. Differences in
+        planned housing data, particularly between counties,
+        may affect direct comparisons. Route density also
+        does not capture every part of transit quality, which
+        is why we consider speed, frequency, and connectivity
+        alongside route counts.
+      </p>
+
+      <p>
+        Our recommendations focus on housing capacity and
+        transit conditions. Other factors, including land
+        costs, affordability, displacement, and development
+        feasibility, would also need to be considered before
+        making actual planning decisions.
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- REPRODUCIBILITY -->
+
+  <section id="reproducibility">
+    <div class="container">
+
+      <div class="section-label">07 / Reproducibility</div>
+      <h2>Making our analysis reproducible</h2>
+
+      <p>
+        Our project is supported by a GitHub repository
+        containing the data processing, analysis, and
+        visualization files used to produce this website.
+        The repository is organized so that others can
+        access the workflow and reproduce our results.
+      </p>
+
+      <div class="repro-box">
+
+        <h3>Repository</h3>
+        <p>
+          <a href="https://github.com/kiannacheng/sb79-transit-development"
+             target="_blank">
+            View our GitHub repository →
+          </a>
+        </p>
+
+        <h3>Project files</h3>
+        <p>
+          <strong>Notebooks / scripts:</strong>
+          Describe where the data cleaning, spatial analysis,
+          and visualization code is located.
+        </p>
+
+        <p>
+          <strong>requirements.txt:</strong>
+          Lists the Python packages needed to run the analysis.
+        </p>
+
+        <p>
+          <strong>README.md:</strong>
+          Explains the project setup, how to run the analysis,
+          and where to access the original datasets.
+        </p>
+
+        <h3>Running the analysis</h3>
+        <p>
+          Users can clone the repository, install the listed
+          dependencies, obtain the required datasets, and run
+          the notebooks or scripts in the order described
+          in the README.
+        </p>
+
+        <p class="note">
+          Update this section with your actual folder names,
+          function names, installation instructions, and
+          dataset links before submitting.
+        </p>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+    <p><strong>SB 79 & Future Transit-Oriented Development</strong></p>
+    <p>San Francisco County & Santa Clara County</p>
+    <p>
+      Kianna Cheng · Claudia Escorcia · Caleb Hui · Joshua Sah
+    </p>
+    <p>CP101 Final Project · Fall 2026</p>
+  </footer>
 
 </body>
 </html>
