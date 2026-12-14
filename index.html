@@ -4,24 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Future TOD Opportunities | SF and Santa Clara Counties</title>
+  <title>Future TOD | San Francisco & Santa Clara Counties</title>
 
   <style>
-    :root {
-      --green: #244b3c;
-      --dark-green: #18372d;
-      --orange: #d47a45;
-      --cream: #f7f5ef;
-      --white: #ffffff;
-      --text: #303630;
-      --muted: #68716b;
-      --border: #deded5;
-    }
-
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
     }
 
     html {
@@ -30,74 +19,69 @@
 
     body {
       font-family: Arial, Helvetica, sans-serif;
-      background: var(--cream);
-      color: var(--text);
+      background: #f7f6f2;
+      color: #292f2d;
       line-height: 1.7;
     }
+
+    :root {
+      --green: #355b50;
+      --dark-green: #243e36;
+      --light-green: #e7eee9;
+      --cream: #f7f6f2;
+      --orange: #c47b50;
+      --gray: #6b716e;
+      --border: #deded7;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* NAVIGATION */
 
     nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: var(--dark-green);
-      padding: 15px 5%;
+      background: rgba(247, 246, 242, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 7%;
       display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 25px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
     }
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    nav a:hover {
-      color: #efb58e;
-    }
-
-    header {
-      background: var(--green);
-      color: white;
-      padding: 85px 10% 90px;
-      text-align: center;
-    }
-
-    .eyebrow {
-      color: #efb58e;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-size: 0.85rem;
+    .nav-title {
+      font-size: 14px;
       font-weight: bold;
-      margin-bottom: 18px;
+      letter-spacing: 1px;
+      color: var(--dark-green);
     }
 
-    header h1 {
-      font-size: clamp(2.3rem, 5vw, 4rem);
-      line-height: 1.15;
-      max-width: 950px;
-      margin: 0 auto 22px;
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
     }
 
-    header p {
-      max-width: 750px;
-      margin: 0 auto;
-      font-size: 1.1rem;
-      color: #e4eae5;
+    .nav-links a {
+      text-decoration: none;
+      font-size: 13px;
+      color: var(--gray);
     }
 
-    .team {
-      margin-top: 35px;
-      font-size: 0.9rem;
-      color: #d6dfd8;
+    .nav-links a:hover {
+      color: var(--green);
     }
 
-    main {
-      max-width: 1150px;
+    /* GENERAL LAYOUT */
+
+    .container {
+      width: 86%;
+      max-width: 1120px;
       margin: auto;
-      padding: 0 6%;
     }
 
     section {
@@ -105,222 +89,357 @@
       scroll-margin-top: 65px;
     }
 
-    section + section {
-      border-top: 1px solid var(--border);
-    }
-
     .section-label {
       color: var(--orange);
-      text-transform: uppercase;
-      letter-spacing: 1.8px;
-      font-size: 0.8rem;
+      font-size: 12px;
       font-weight: bold;
-      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
     }
 
     h2 {
-      color: var(--green);
-      font-size: 2rem;
+      font-size: 32px;
       line-height: 1.25;
-      margin-bottom: 22px;
+      color: var(--dark-green);
+      margin-bottom: 20px;
     }
 
     h3 {
-      color: var(--green);
-      margin-bottom: 12px;
-      font-size: 1.2rem;
-    }
-
-    p {
-      margin-bottom: 16px;
-    }
-
-    .intro {
-      font-size: 1.1rem;
-      max-width: 900px;
-    }
-
-    .question-card {
-      background: var(--white);
-      border-left: 6px solid var(--orange);
-      border-radius: 8px;
-      padding: 45px 35px;
-      margin-top: 35px;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
-    }
-
-    .research-question {
-      font-size: clamp(1.8rem, 3.5vw, 2.7rem);
-      font-weight: 700;
-      line-height: 1.35;
-      text-align: center;
-      max-width: 900px;
-      margin: 0 auto;
-      color: var(--green);
-    }
-
-    .two-column {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
-      margin-top: 25px;
-    }
-
-    .three-column {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      margin-top: 25px;
-    }
-
-    .card {
-      background: var(--white);
-      padding: 25px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-
-    .card p:last-child {
-      margin-bottom: 0;
-    }
-
-    .card-number {
-      color: var(--orange);
-      font-size: 0.85rem;
-      font-weight: bold;
-      margin-bottom: 8px;
-    }
-
-    .data-list {
-      padding-left: 20px;
-      margin-top: 10px;
-    }
-
-    .data-list li {
-      margin-bottom: 8px;
-    }
-
-    .map-card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 22px;
-      margin-top: 25px;
-    }
-
-    .map-frame {
-      width: 100%;
-      height: 600px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: #f0f0eb;
-      display: block;
-    }
-
-    .map-placeholder {
-      min-height: 400px;
-      background: #eeeee8;
-      border: 1px dashed #a9b2aa;
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 25px;
-      color: var(--muted);
-    }
-
-    .map-note {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 12px;
-    }
-
-    .stat-card {
-      background: var(--green);
-      color: white;
-      border-radius: 8px;
-      padding: 25px;
-    }
-
-    .stat-card .number {
-      font-size: 2.3rem;
-      font-weight: bold;
-      line-height: 1.2;
+      font-size: 19px;
+      color: var(--dark-green);
       margin-bottom: 10px;
     }
 
-    .stat-card p {
-      color: #e0e8e1;
-      font-size: 0.95rem;
-      margin: 0;
+    p {
+      margin-bottom: 15px;
+      color: #505854;
     }
 
-    .chart-placeholder {
-      min-height: 350px;
-      background: #eeeee8;
-      border: 1px dashed #a9b2aa;
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
+    /* HERO */
+
+    .hero {
+      background: var(--dark-green);
+      color: white;
+      padding: 105px 7% 100px;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .hero-label {
+      color: #c7d8cd;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 65px);
+      line-height: 1.12;
+      max-width: 850px;
+      margin-bottom: 25px;
+      font-weight: 600;
+    }
+
+    .hero p {
+      color: #e0e8e2;
+      font-size: 17px;
+      max-width: 700px;
+      margin-bottom: 30px;
+    }
+
+    .hero-button {
+      display: inline-block;
+      background: #e7eee9;
+      color: var(--dark-green);
+      padding: 12px 22px;
+      text-decoration: none;
+      border-radius: 3px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    /* INTRODUCTION */
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 55px;
+      align-items: start;
+    }
+
+    .question-card {
+      background: var(--light-green);
+      padding: 30px;
+      border-left: 4px solid var(--green);
+    }
+
+    .question-card h3 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+
+    .question-card p {
+      font-size: 20px;
+      line-height: 1.5;
+      color: var(--dark-green);
+      margin: 0;
+      font-weight: 600;
+    }
+
+    /* STUDY AREAS */
+
+    .study-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-top: 30px;
+    }
+
+    .study-card {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 28px;
+      border-radius: 5px;
+    }
+
+    .study-card .county {
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    /* DATA CARDS */
+
+    .data-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .data-card {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 22px;
+      border-radius: 5px;
+    }
+
+    .data-card h3 {
+      font-size: 16px;
+    }
+
+    .data-card p {
+      font-size: 14px;
+      margin-bottom: 0;
+    }
+
+    /* METHODS */
+
+    .method-list {
+      margin-top: 30px;
+      border-top: 1px solid var(--border);
+    }
+
+    .method-item {
+      display: grid;
+      grid-template-columns: 65px 1fr;
+      gap: 20px;
+      padding: 25px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .method-number {
+      color: var(--orange);
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .method-item h3 {
+      margin-bottom: 7px;
+    }
+
+    .method-item p {
+      margin-bottom: 0;
+    }
+
+    /* FINDINGS */
+
+    .findings {
+      background: var(--light-green);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin: 30px 0;
+    }
+
+    .stat-card {
+      background: white;
       padding: 25px;
-      color: var(--muted);
+      border-radius: 5px;
+    }
+
+    .stat-number {
+      font-size: 34px;
+      color: var(--green);
+      font-weight: bold;
+      margin: 8px 0;
+    }
+
+    .stat-description {
+      font-size: 13px;
+      color: var(--gray);
     }
 
     .note {
-      background: #eeeae0;
-      border-radius: 6px;
-      padding: 18px 22px;
+      font-size: 13px;
+      color: var(--gray);
+      font-style: italic;
+    }
+
+    /* MAPS AND CHARTS */
+
+    .visualization {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 22px;
+      margin: 25px 0;
+    }
+
+    .visualization iframe {
+      width: 100%;
+      height: 560px;
+      border: none;
+      display: block;
+      background: #f0f0ec;
+    }
+
+    .chart-frame {
+      height: 460px !important;
+    }
+
+    .visualization-caption {
+      font-size: 13px;
+      color: var(--gray);
+      margin-top: 12px;
+      margin-bottom: 0;
+    }
+
+    /* RECOMMENDATIONS */
+
+    .recommendation-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    .recommendation-card {
+      padding: 25px;
+      background: white;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--green);
+      border-radius: 4px;
+    }
+
+    .recommendation-card:nth-child(2) {
+      border-top-color: #6488a0;
+    }
+
+    .recommendation-card:nth-child(3) {
+      border-top-color: var(--orange);
+    }
+
+    .recommendation-card p {
+      font-size: 14px;
+      margin-bottom: 0;
+    }
+
+    /* REPRODUCIBILITY */
+
+    .repro-box {
+      background: #edf0eb;
+      padding: 28px;
+      border-radius: 5px;
       margin-top: 25px;
-      font-size: 0.95rem;
     }
 
-    .recommendation {
-      border-top: 4px solid var(--orange);
+    code {
+      background: #e2e5df;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-size: 13px;
     }
 
-    a {
-      color: var(--green);
-    }
+    /* FOOTER */
 
     footer {
       background: var(--dark-green);
       color: white;
+      padding: 35px 7%;
       text-align: center;
-      padding: 35px 8%;
-      font-size: 0.9rem;
     }
 
     footer p {
-      margin: 5px 0;
+      color: #d6dfd8;
+      font-size: 13px;
+      margin: 5px;
     }
 
-    @media (max-width: 750px) {
-      nav {
-        gap: 12px;
-      }
+    /* MOBILE */
 
-      nav a {
-        font-size: 0.8rem;
-      }
-
-      header {
-        padding: 65px 7%;
-      }
-
-      .two-column,
-      .three-column {
+    @media (max-width: 800px) {
+      .intro-grid,
+      .study-grid {
         grid-template-columns: 1fr;
       }
 
-      section {
-        padding: 55px 0;
+      .data-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
 
-      .map-frame {
-        height: 450px;
+      .recommendation-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 10px;
+      }
+
+      .nav-links a {
+        font-size: 11px;
+      }
+
+      .hero {
+        padding: 75px 7%;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .stats-grid,
+      .data-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h2 {
+        font-size: 27px;
+      }
+
+      .visualization iframe {
+        height: 420px;
       }
     }
   </style>
@@ -328,14 +447,18 @@
 
 <body>
 
+  <!-- NAVIGATION -->
+
   <nav>
-    <a href="#overview">Overview</a>
-    <a href="#data">Data</a>
-    <a href="#methods">Methods</a>
-    <a href="#maps">Interactive Maps</a>
-    <a href="#findings">Findings</a>
-    <a href="#recommendations">Recommendations</a>
-    <a href="#reproducibility">Reproducibility</a>
+    <div class="nav-title">SB 79 & FUTURE TOD</div>
+
+    <div class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#data">Data & Methods</a>
+      <a href="#findings">Findings</a>
+      <a href="#recommendations">Recommendations</a>
+      <a href="#reproducibility">Reproducibility</a>
+    </div>
   </nav>
 
   <header>
