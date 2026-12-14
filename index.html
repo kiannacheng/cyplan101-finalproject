@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SB 79 | Transit-Oriented Development</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f7f6f0;
+            color: #192f3a;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 7%;
+            background: #fffefa;
+        }
+
+        header h3 {
+            letter-spacing: 2px;
+            font-size: 14px;
+        }
+
+        nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: #192f3a;
+            font-size: 13px;
+        }
+
+        .hero {
+            background: #192f3a;
+            color: white;
+            padding: 110px 10%;
+        }
+
+        .hero p {
+            color: #a8cbc0;
+            letter-spacing: 2px;
+            font-size: 12px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 6vw, 70px);
+            max-width: 850px;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            color: #a8cbc0;
+        }
+
+        .hero .description {
+            color: #d4dfdc;
+            max-width: 650px;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        section {
+            padding: 80px 10%;
+        }
+
+        .section-label {
+            color: #237b73;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            font-size: 36px;
+            line-height: 1.2;
+        }
+
+        .content {
+            max-width: 850px;
+            line-height: 1.8;
+            color: #53666b;
+        }
+
+        .counties {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .county-card {
+            background: white;
+            padding: 30px;
+            border: 1px solid #dce2dc;
+        }
+
+        .county-card h3 {
+            color: #237b73;
+        }
+
+        footer {
+            background: #192f3a;
+            color: white;
+            padding: 35px 10%;
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 7px;
+            }
+
+            .counties {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 55px 7%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h3>SB 79 & TRANSIT DEVELOPMENT</h3>
+
+        <nav>
+            <a href="#research">Research</a>
+            <a href="#counties">Study Areas</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <p>CALIFORNIA SENATE BILL 79</p>
+
+        <h1>
+            How could SB 79 affect
+            <span>Bay Area development?</span>
+        </h1>
+
+        <div class="description">
+            A comparison of transit-oriented development in
+            San Francisco and Santa Clara Counties.
+        </div>
+    </div>
+
+    <section id="research">
+        <div class="section-label">01 / RESEARCH QUESTION</div>
+
+        <h2>Comparing urban and suburban development</h2>
+
+        <div class="content">
+            <p>
+                California's Senate Bill 79 (SB 79) went into
+                effect on July 1, 2026. The bill increases
+                housing development opportunities around
+                major transit stops by establishing new
+                statewide development standards.
+            </p>
+
+            <p>
+                Our project looks at how the policy could
+                affect San Francisco and Santa Clara Counties.
+                Although both counties are part of the Bay Area,
+                they differ in their existing housing patterns
+                and public transit infrastructure.
+            </p>
+
+            <p>
+                We compare Tier 1 and Tier 2 TOD zones using
+                housing capacity, transit route density,
+                transit access, and connectivity.
+            </p>
+
+            <p>
+                <strong>
+                    Our research question is: How does the
+                    potential impact of SB 79 differ between
+                    San Francisco and Santa Clara Counties,
+                    and which areas offer greater opportunities
+                    for transit-oriented development?
+                </strong>
+            </p>
+        </div>
+    </section>
+
+    <section id="counties">
+        <div class="section-label">02 / STUDY AREAS</div>
+
+        <h2>San Francisco and Santa Clara Counties</h2>
+
+        <div class="content">
+            <p>
+                We chose these two counties to compare how
+                SB 79 may affect areas with different levels
+                of urban development and transit infrastructure.
+            </p>
+        </div>
+
+        <div class="counties">
+            <div class="county-card">
+                <h3>San Francisco County</h3>
+                <p>
+                    San Francisco provides an example of a
+                    more urban environment with a relatively
+                    dense public transit network and a large
+                    number of planned housing sites.
+                </p>
+            </div>
+
+            <div class="county-card">
+                <h3>Santa Clara County</h3>
+                <p>
+                    Santa Clara County provides a suburban
+                    comparison, allowing us to examine how
+                    transit infrastructure and housing
+                    development differ outside a dense
+                    urban environment.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="section-label">03 / ABOUT THE PROJECT</div>
+
+        <h2>Project Overview</h2>
+
+        <div class="content">
+            <p>
+                We use parcel data, planned housing data,
+                transit route data, and SB 79 TOD zone
+                boundaries to compare potential development
+                across the two counties.
+            </p>
+
+            <p>
+                Our analysis focuses on where housing capacity
+                could increase, how transit infrastructure
+                varies across TOD zones, and which areas may
+                be better suited for future development.
+            </p>
+
+            <p>
+                <strong>Research team:</strong>
+                Kianna Cheng, Claudia Escorcia,
+                Caleb Hui, and Joshua Sah.
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        SB 79: Analyzing Transit-Oriented Development
+        <br><br>
+        Research Project | 2026
+    </footer>
+
+</body>
+</html>
